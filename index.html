@@ -209,6 +209,14 @@ footer{padding:20px 0;background:var(--ink);color:var(--mute);font-size:13px;bor
 .bgrid b{display:block;font-size:19px;line-height:1.25;color:var(--pine);margin-bottom:6px}
 .bgrid span{display:block;font-size:16px;line-height:1.5}
 @media (max-width:860px){.bgrid{grid-template-columns:1fr;gap:22px}.benefits{margin-top:40px;padding-top:28px}}
+/* team: align name, role and bio across cards */
+@media (min-width:601px){
+.team .people{grid-auto-rows:auto}
+.person{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.person img{margin:0 0 14px}
+.person h3{margin:0 0 4px}
+.person .role{margin:0 0 8px;min-height:2.8em}
+}
 </style>
 </head>
 <body>
@@ -470,7 +478,7 @@ play.onclick=function(){playing=!playing;play.textContent=playing?'Pause':'Play'
 el.scrub.oninput=function(){P=el.scrub.value/1000;hold=0;lastFound=-2};
 [].forEach.call(document.querySelectorAll('#cons .tabs button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#cons .tabs button'),function(x){x.classList.toggle('on',x===b)});document.getElementById('p-ops').classList.toggle('on',b.dataset.t==='ops');document.getElementById('p-find').classList.toggle('on',b.dataset.t==='find')}});
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;P=.62;play.textContent='Play'}
-if('ResizeObserver' in window)new ResizeObserver(size).observe(cv.parentNode);else window.addEventListener('resize',size);
+if('ResizeObserver' in window)new ResizeObserver(function(){requestAnimationFrame(size)}).observe(cv.parentNode);else window.addEventListener('resize',size);
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)last=0},{threshold:.15}).observe(document.getElementById('cons'));else vis=true;
 size();requestAnimationFrame(frame);
 })();
