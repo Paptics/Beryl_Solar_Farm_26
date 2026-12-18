@@ -217,6 +217,31 @@ footer{padding:20px 0;background:var(--ink);color:var(--mute);font-size:13px;bor
 .person h3{margin:0 0 4px}
 .person .role{margin:0 0 8px;min-height:2.8em}
 }
+/* agent layout, after the brochure slide */
+.agtop{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:stretch}
+.agphoto{border-radius:16px;overflow:hidden;min-height:420px;position:relative}
+.agphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.blist{margin-top:28px}.blist .label{margin-bottom:6px}
+.brow{display:grid;grid-template-columns:36px 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.brow i{font-style:normal;font-weight:700;font-size:14px;letter-spacing:.08em;color:var(--forest);padding-top:3px}
+.brow b{display:block;font-size:18px;line-height:1.25;color:var(--pine);margin-bottom:2px}
+.brow span{display:block;font-size:15px;line-height:1.5}
+.specbar{margin-top:40px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 32px;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
+.sbtitle{font-size:24px;font-weight:700;color:var(--pine);line-height:1.15}.sbtitle small{display:block;font-size:13px;font-weight:500;color:var(--forest);margin-top:6px}
+.specbar dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px;margin:0}
+.specbar dt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--forest);margin-bottom:3px}
+.specbar dd{margin:0;font-weight:500;line-height:1.4}
+.agnote{margin:14px 0 0}
+@media (max-width:960px){.agtop{grid-template-columns:1fr;gap:28px}.agphoto{min-height:0;aspect-ratio:16/9}.specbar{grid-template-columns:1fr;gap:18px;padding:24px}}
+@media (max-width:560px){.specbar dl{grid-template-columns:1fr 1fr;gap:18px 20px}.agphoto{aspect-ratio:4/3}}
+.agtop{grid-template-columns:1fr 1.4fr;gap:44px}
+.agphoto{min-height:0}
+.blist{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.blist .label{grid-column:1/-1;margin:0 0 6px}
+.blist .brow{grid-template-columns:1fr;gap:4px;padding:16px 0 0;align-content:start;grid-auto-rows:min-content}
+.blist .brow i{padding:0}
+@media (max-width:960px){.blist{grid-template-columns:1fr;gap:0}.blist .brow{grid-template-columns:36px 1fr;padding:14px 0}.agtop{grid-template-columns:1fr}}
+@media (min-width:961px){.agphoto{aspect-ratio:1336/717;min-height:0;align-self:center}.agtop{grid-template-columns:1fr 1.25fr}}
 </style>
 </head>
 <body>
@@ -317,36 +342,33 @@ footer{padding:20px 0;background:var(--ink);color:var(--mute);font-size:13px;bor
 
 <section class="agent" id="agent" style="background:var(--tint)">
   <div class="wrap">
-    <div class="grid">
-      
-      <div>
+    <div class="agtop">
+      <div class="agtext">
         <p class="label">Modular autonomous agent</p>
         <h2>Aptics Agent</h2>
-        <p class="lede">Behind every finding is one autonomous ground robot, doing both jobs. It navigates autonomously along planned routes under and between the modules, and detects and avoids obstacles, including cabling, so it can work close to live plant.</p>
-        <div class="jobs">
-          <div><b>Vegetation management</b><span>Autonomous cutting under and between the modules.</span></div>
-          <div><b>Thermal inspection</b><span>Scans under the panel, capturing what drones can't see.</span></div>
+        <p class="lede">Behind every finding is one autonomous ground robot, doing both vegetation management and thermal inspection. It navigates autonomously along planned routes under and between the modules, and detects and avoids obstacles, including cabling, so it can work close to live plant.</p>
+
+      </div>
+      <div class="agphoto"><img src="rover-closeup.jpg" alt="Close-up of the Aptics Agent, a low black four-wheeled autonomous ground robot with a red emergency stop button, on grass" width="1336" height="717"></div>
+    </div>
+    <div class="blist" id="vegetation">
+          <p class="label">Every row. Every season.</p>
+          <div class="brow"><i>01</i><div><b>Reduce on‑site labour</b><span>No mowing crews to book. The Agent cuts every row on schedule.</span></div></div>
+          <div class="brow"><i>02</i><div><b>Cut heights inside your site and insurance mandates</b><span>Set the height once. The Agent holds it and logs the proof.</span></div></div>
+          <div class="brow"><i>03</i><div><b>Season‑proof maintenance</b><span>Growth season or dry, the pass happens on schedule.</span></div></div>
         </div>
-        <dl class="specs" style="margin-top:24px">
-          <div><dt>Footprint</dt><dd>1200 × 700 × 450 mm</dd></div>
-          <div><dt>Power</dt><dd>Electric · 4 × 12V sodium/lithium-ion</dd></div>
-          <div><dt>Run time</dt><dd>Depends on task, terrain and site conditions</dd></div>
-          <div><dt>Charging</dt><dd>Self-docking station</dd></div>
-          <div><dt>Coverage</dt><dd>20 MW per fortnight</dd></div>
-          <div><dt>Payloads</dt><dd>Thermal · vegetation · survey</dd></div>
-        </dl>
-        <p class="fine" style="margin-top:12px">Standard Agent shown. Variations are available for site requirements, including different payloads.</p>
-      </div>
-      <div class="photo"><img src="rover-closeup.jpg" alt="Close-up of the Aptics Agent, a low black four-wheeled autonomous ground robot with a red emergency stop button, on grass" width="1336" height="717"></div>
+    <div class="specbar">
+      <div class="sbtitle">Aptics Agent<small>Standard Agent shown</small></div>
+      <dl>
+        <div><dt>Footprint</dt><dd>1200 × 700 × 450 mm</dd></div>
+        <div><dt>Power</dt><dd>Electric · 4 × 12V sodium/lithium-ion</dd></div>
+        <div><dt>Run time</dt><dd>Depends on task, terrain and site conditions</dd></div>
+        <div><dt>Charging</dt><dd>Self-docking station</dd></div>
+        <div><dt>Coverage</dt><dd>20 MW per fortnight</dd></div>
+        <div><dt>Payloads</dt><dd>Thermal · vegetation · survey</dd></div>
+      </dl>
     </div>
-    <div class="benefits" id="vegetation">
-      <p class="label">Every row. Every season.</p>
-      <div class="bgrid">
-        <div><b>Reduce on‑site labour</b><span>No mowing crews to book. The Agent cuts every row on schedule.</span></div>
-        <div><b>Cut heights inside your site and insurance mandates</b><span>Set the height once. The Agent holds it and logs the proof.</span></div>
-        <div><b>Season‑proof maintenance</b><span>Growth season or dry, the pass happens on schedule.</span></div>
-      </div>
-    </div>
+    <p class="fine agnote">Variations are available for site requirements, including different payloads.</p>
   </div>
 </section>
 
